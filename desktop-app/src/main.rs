@@ -47,9 +47,8 @@ const fn hrs(num: u64) -> u64 {
 
 fn real_time_to_tarkov_time(time: u64, left: bool) -> u64 {
     let one_day = hrs(24);
-    let russia = hrs(3);
 
-    let offset = russia + if left { 0 } else { hrs(12) };
+    let offset = if left { 0 } else { hrs(12) };
 
     (offset + (time * TARKOV_RATIO)) % one_day
 }
