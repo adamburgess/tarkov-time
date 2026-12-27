@@ -7,15 +7,14 @@ export function hrs(num: number) {
 
 export function realTimeToTarkovTime(time: Date, left: boolean) {
     // tarkov time moves at 7 seconds per second.
-    // surprisingly, 00:00:00 does not equal unix 0... but it equals unix 10,800,000.
-    // Which is 3 hours. What's also +3? Yep, St. Petersburg - MSK: UTC+3.
+    // 00:00:00 on the left clock equals unix 0. The right clock is 12 hours ahead.
+    // (the game used to be shifted by a further 3 hours - MSK, UTC+3 - but no longer is)
     // therefore, to convert real time to tarkov time,
-    // tarkov time = (real time * 7 % 24 hr) + 3 hour
+    // tarkov time = real time * 7 % 24 hr
 
     const oneDay = hrs(24);
-    const russia = hrs(3);
 
-    const offset = russia + (left ? 0 : hrs(12));
+    const offset = left ? 0 : hrs(12);
     const tarkovTime = new Date((offset + (time.getTime() * tarkovRatio)) % oneDay);
     return tarkovTime;
 }
